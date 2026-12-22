@@ -102,3 +102,20 @@ test_that("Test weighting using rcp ", {
                                   se.method="supplied.var")$coefficients)
     expect_lt(max(abs(r2[2:8]-r0[2:8])), 2e-3)
 })
+
+test_that("Observations with zero weight are dropped", {
+    dd <- lee08
+    dd$w <- rep(0:3, length.out=NROW(dd))
+    ## Outcomes of observations with zero weight shouldn't matter
+    dd$voteshare[dd$w==0] <- 1000
+    d0 <- dd[dd$w>0, ]
+
+    ## Fixed tuning parameters
+    r0 <- RDHonest(voteshare~margin, data=dd, weights=w, M=0.1, h=10)
+    r1 <- RDHonest(voteshare~margin, data=d0, weights=w, M=0.1, h=10)
+    expect_equal(r0$coefficients, r1$coefficients)
+    ## Estimated tuning parameters
+    expect_message(r0 <- RDHonest(voteshare~margin, data=dd, weights=w))
+    expect_message(r1 <- RDHonest(voteshare~margin, data=d0, weights=w))
+    expect_equal(r0$coefficients, r1$coefficients, tolerance=tol_opt)
+})
