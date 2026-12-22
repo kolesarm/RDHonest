@@ -193,6 +193,9 @@ RDHonest <- function(formula, data, subset, weights, cutoff=0, M,
     mf$drop.unused.levels <- TRUE
     mf[[1L]] <- quote(stats::model.frame)
     mf <- eval(mf, parent.frame())
+    ## Drop observations with zero weight. Optimal kernel disregards weights.
+    zero <- which(stats::model.weights(mf)==0)
+    if (length(zero)>0 && kernel_type(kern)!="optimal") mf <- mf[-zero, ]
 
     d <- NPRData(mf, cutoff, method, formula)
     process_options(M, se.method, method, d, kern)

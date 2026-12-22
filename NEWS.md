@@ -1,5 +1,10 @@
 # RDHonest (development version)
 
+## Minor Improvements and Fixes
+
+- `RDHonest` now drops observations with zero weight instead of throwing an
+  error
+
 # RDHonest 1.0.3
 
 ## Minor Improvements and Fixes
