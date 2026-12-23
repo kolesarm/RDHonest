@@ -146,6 +146,7 @@ test_that("Honest inference in Lee and LM data",  {
     expect_equal(as.numeric(r1$coefficients[2:8]),
                  c(5.3946873132,  2.5735905969,  1.6959559231, -0.5711839065,
                    11.3605585330, -0.5344484375, 11.3238230640))
+    expect_equal(r1$coefficients$eff.obs, 248.503301643, tolerance=tol_opt)
     ## We no longer allow different bw below and above cutoff
     ## r <- RDHonest(voteshare ~ margin, data=lee08, kern="triangular",
     ##               M=0.04, opt.criterion="MSE", se.method="supplied.var",
@@ -306,4 +307,9 @@ test_that("Adaptation bounds", {
     r <- RDHonest(voteshare ~ margin, data=lee08, M=2*0.005, h=3)
     b2 <- RDTEfficiencyBound(r, 2*0.005, opt.criterion="FLCI")
     expect_equal(unname(c(b1, b2)), c(0.9956901, 0.95870418))
+})
+
+test_that("Effective observations with optimal kernel", {
+    r <- RDHonest(voteshare ~ margin, data=lee08, M=0.1, kern="optimal")
+    expect_equal(r$coefficients$eff.obs, 715.041845814, tolerance=tol_opt)
 })

@@ -76,7 +76,7 @@ RDTEstimator <- function(d, f, alpha, se.method, J) {
     maxbias <- b - q/den                # b-q/den
 
     r.u <- NPReg(d, max(abs(d$X[W!=0])), kern="uniform")
-    eff.obs <- r.u$eff.obs*sum(r.u$w^2)/sum(W^2)
+    eff.obs <- r.u$eff.obs*sum(r.u$est_w^2)/sum(W^2)
     d$est_w <- W
     names(Lhat) <- colnames(d$X)
     co <- data.frame(term="Sharp RD parameter", estimate=Lhat, std.error=sd,
